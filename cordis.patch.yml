@@ -1,0 +1,5 @@
+- insert:
+    - id: net-doctor-ai
+      name: dsh-net-doctor-ai
+      config:
+        defaultTimeoutMs: 6000

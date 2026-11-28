@@ -1,0 +1,30 @@
+{
+  "name": "dsh-net-doctor-ai",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "AI-only 分层网络诊断：模型自己调用 net_doctor，界面无新增入口。",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/probe.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
