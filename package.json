@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": false,
   "type": "module",
-  "description": "AI-only 分层网络诊断：模型自己调用 net_doctor，界面无新增入口。",
+  "description": "AI-only variant of the layered network diagnosis: registers the net_doctor tool and nothing else.",
   "license": "MIT",
   "exports": {
     ".": "./index.js",
@@ -12,12 +12,14 @@
   },
   "files": [
     "index.js",
-    "lib/probe.js",
+    "lib/*.js",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "screenshots.json"
   ],
   "dsh": {
     "bundle": {
@@ -26,5 +28,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.2.0-0"
   }
 }
