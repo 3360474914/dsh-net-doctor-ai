@@ -1,10 +1,10 @@
 {
   "name": "dsh-net-doctor-ai",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": false,
   "type": "module",
   "description": "AI-only variant of the layered network diagnosis: registers the net_doctor tool and nothing else.",
-  "license": "MIT",
+  "license"教程: "MIT",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
@@ -31,6 +31,6 @@
     "node": ">=20"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-tools": ">=0.0.1-rc.1 <1.0.0-0 || >=1.0.0-rc.1 <2.0.0-0"
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <1.0.0-0 || >=1.0.0-rc.1 <2.0.0-0"
   }
 }
