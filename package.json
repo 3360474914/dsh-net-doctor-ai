@@ -4,7 +4,7 @@
   "private": false,
   "type": "module",
   "description": "AI-only variant of the layered network diagnosis: registers the net_doctor tool and nothing else.",
-  "license"教程: "MIT",
+  "license": "MIT",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
