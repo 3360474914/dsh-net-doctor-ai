@@ -1,6 +1,6 @@
 {
   "name": "dsh-net-doctor-ai",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": false,
   "type": "module",
   "description": "AI-only variant of the layered network diagnosis: registers the net_doctor tool and nothing else.",
@@ -12,7 +12,8 @@
   },
   "files": [
     "index.js",
-    "lib/*.js",
+    "lib/probe.js",
+    "lib/proxy-detect.js",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
@@ -30,6 +31,6 @@
     "node": ">=20"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-tools": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.2.0-0"
+    "@deepseek-ai/dsh-tools": ">=0.0.1-rc.1 <1.0.0-0 || >=1.0.0-rc.1 <2.0.0-0"
   }
 }
