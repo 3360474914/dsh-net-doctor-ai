@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Net doctor",
-    "description": "Tells you which layer broke when a site will not open: DNS, TCP, TLS, HTTP, or the proxy in between.",
+    "title": "Net doctor (AI only)",
+    "description": "Site won't open? Just ask the AI to check why. It runs this tool, finds the failing step, and tells you what to do — no extra buttons in the UI. Tokens are billed as normal chat only when the AI calls it.",
     "detail": "docs/DETAIL.md"
   }
 }
