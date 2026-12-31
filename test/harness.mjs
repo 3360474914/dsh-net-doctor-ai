@@ -23,6 +23,14 @@ ok(fs.existsSync(path.join(ROOT, pkg.dsh.bundle.patch)), 'patch 文件不存在'
 const declared = new Set(Array.isArray(pkg.files) ? pkg.files : []);
 const mustShip = ['index.js', 'lib/probe.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'locale/*.json', 'docs'];
 for (const f of mustShip) ok(declared.has(f), `files 未声明必要项: ${f}`);
+// DSH 0.4 适配声明
+ok(pkg.engines?.dsh === '>=0.4.0-rc.2', 'engines.dsh 未声明为 >=0.4.0-rc.2');
+ok(pkg.peerDependencies?.['@deepseek-ai/dsh-tools'] === '>=0.4.0-rc.2', 'peerDependencies @deepseek-ai/dsh-tools 未更新到 >=0.4.0-rc.2');
+if (pkg.dsh?.client) {
+  ok(pkg.dsh.client.platform === 'web', 'dsh.client.platform 不是 web');
+  ok(pkg.exports?.['./client'] === './client.js', 'exports["./client"] 不是 ./client.js');
+  ok(fs.existsSync(path.join(ROOT, 'client.js')), 'client.js 不存在');
+}
 console.log('文件清单:', [...declared].join(', '));
 
 for (const loc of ['locale/en.json', 'locale/zh.json']) {
@@ -80,6 +88,7 @@ let capturedCmd = null;
 const ctx = {
   tools: { register: (def) => { captured = def; return () => {}; } },
   commands: { register: (def) => { capturedCmd = def; return () => {}; } },
+  inject: (deps, cb) => { if (deps.includes('commands')) cb(ctx); },
 };
 mod.apply(ctx, { defaultTimeoutMs: 6000 });
 ok(!!captured, 'apply 未注册任何工具');
@@ -139,6 +148,24 @@ if (!capturedCmd) { console.log('（本变体无命令入口，跳过）'); } el
   const r3 = await capturedCmd.handler({ rawInput: 'example.com --proxy http://127.0.0.1:9' });
   ok(r3?.kind === 'success' && /代理/.test(r3.text || ''), '/netd --proxy 未体现代理对比');
 }
+
+// ---------- 5.4 DSH 0.4 适配与优化回归 ----------
+section('5.4 DSH 0.4 适配与优化回归');
+const { readEnvProxy, proxyHostIsLocal } = await import(pathToFileURL(path.join(ROOT, 'lib/proxy-detect.js')).href);
+ok(readEnvProxy({ HTTPS_PROXY: 'socks5://127.0.0.1:1080' }) === null, 'SOCKS 代理不应被当作 HTTP 代理使用');
+const envHttp = readEnvProxy({ HTTP_PROXY: 'http://127.0.0.1:7890' });
+ok(envHttp?.url === 'http://127.0.0.1:7890' && envHttp.source === 'env', 'HTTP_PROXY 识别失败');
+ok(proxyHostIsLocal('http://127.0.0.1:7890') === true, '本机代理地址识别失败');
+const { formatReport } = await import(pathToFileURL(path.join(ROOT, 'lib/probe.js')).href);
+const fakeCert = {
+  target: { input: 'https://example.com', scheme: 'https', port: 443 },
+  verdict: '全链路正常', verdictKey: 'ok',
+  dns: { isIP: false, ms: 1 }, tcp: { ok: true },
+  tls: { ok: true, skipped: false, authError: 'CERT_HAS_EXPIRED' },
+  http: { ok: true, status: 200 }, advice: '无需处理。', findings: [],
+};
+ok(formatReport(fakeCert).includes('证书未通过校验'), '证书校验失败未在默认输出中提示');
+console.log('DSH 0.4 兼容声明与优化回归通过');
 
 // ---------- 6. 结论 ----------
 section('6 验收结论');

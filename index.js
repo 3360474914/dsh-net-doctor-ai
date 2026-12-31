@@ -11,7 +11,7 @@ export function apply(ctx, config) {
   ctx.tools.register(defineTool({
     name: 'net_doctor',
     description:
-      'Find out which layer breaks when a site will not open: DNS, port, TLS handshake, HTTP, or the proxy in between. Returns a three-line verdict plus one concrete suggestion, and with verbose a per-layer table. Only opens outbound connections to the target you name: it reads no local files, writes nothing, needs no credentials, and sends nothing anywhere else. 中文触发词：打不开、连不上、为什么访问不了、网络诊断、DNS 解析失败、证书问题、代理是不是坏了。',
+      'Find out which layer breaks when a site will not open: DNS, port, TLS handshake, HTTP, or the proxy in between. Returns a short verdict plus one concrete suggestion, and with verbose a per-layer table. Only opens outbound connections: to the target you name, to a local proxy when auto-detected (or the one you pass), and one TCP reachability check to www.google.com:443 as a TUN reference (no HTTP data sent; disable with detectProxy=false). It reads no local files, writes nothing, needs no credentials, and sends nothing to any other host. 中文触发词：打不开、连不上、为什么访问不了、网络诊断、DNS 解析失败、证书问题、代理是不是坏了。',
     parameters: {
       target: {
         type: 'string',
@@ -24,7 +24,7 @@ export function apply(ctx, config) {
       },
       verbose: {
         type: 'boolean',
-        description: 'Return the full per-layer table instead of the three-line verdict.',
+        description: 'Return the full per-layer table instead of the short verdict.',
       },
       timeoutMs: {
         type: 'number',
